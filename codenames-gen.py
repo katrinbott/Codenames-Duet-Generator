@@ -3,7 +3,7 @@ from board import board
 from fpdf import FPDF
 
 # generation
-board_size = 7
+board_size = 5
 
 # pdf appearance
 initial_offset = (30, 20)
@@ -14,7 +14,7 @@ cell_size = 8
 # 0 = bystander
 # 1 = agent
 # 2 = assassin
-colors = [(230, 200, 80), (70, 170, 20), (20, 20, 20)]
+colors = [(213, 193, 150), (19, 155, 78), (7, 2, 1)]
 
 def generate_board():
     board_a = board(board_size)
@@ -62,15 +62,15 @@ def create_pdf(filename, count):
     pdf.add_page()
 
     offset_y = 0
-    bbox_height = board_size * (cell_size + cell_offset) + board_separation
+    bbox_length = board_size * (cell_size + cell_offset) + board_separation
 
     for i in range(count):
         print_boards(pdf, offset_y)
-        if offset_y + bbox_height + initial_offset[1] > pdf.h - pdf.b_margin:
+        if offset_y + bbox_length + initial_offset[1] > pdf.h - pdf.b_margin:
             pdf.add_page()
             offset_y = 0
         else:
-            offset_y += bbox_height
+            offset_y += bbox_length
 
     pdf.output(filename)
 
