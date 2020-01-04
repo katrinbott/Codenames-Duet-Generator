@@ -15,6 +15,13 @@ class board:
             for y in range(self.board_size):
                 board_2D[x][y] = self.cells[y * self.board_size + x]
         return board_2D
+        
+    def two_dimensional_mirror(self):
+        board_2D = [[0 for x in range(self.board_size)] for y in range(self.board_size)]
+        for x in range(self.board_size):
+            for y in range(self.board_size):
+                board_2D[x][y] = self.cells[(self.board_size-1- y) * self.board_size + (self.board_size-1-x)]
+        return board_2D
 
     def __update_type_lists(self):
         self.bystanders = []
